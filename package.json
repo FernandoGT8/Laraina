@@ -20,6 +20,7 @@
     "validar": "node ferramentas/validar.mjs",
     "build": "node ferramentas/build.mjs",
     "pendrive": "node ferramentas/pendrive/montar.mjs",
+    "publicar": "node ferramentas/publicar.mjs",
     "sprites": "node ferramentas/sprites.mjs",
     "test": "node testes/rodar.mjs"
   }
