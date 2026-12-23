@@ -1,0 +1,39 @@
+{
+  "areas": {
+    "jardim": "Jardim de casa",
+    "vila": "Vila",
+    "bosque": "Bosque",
+    "lago": "Lago",
+    "mirante": "Mirante"
+  },
+  "comoJogar": {
+    "titulo": "Antes de sair",
+    "celular": "Arraste o dedo em qualquer lugar para andar. Chegou perto de alguma coisa? Toque nela ou no botão do canto.",
+    "computador": "Ande com as setas ou WASD. Para ver alguma coisa de perto, use E ou Espaço.",
+    "brinco": "As pedrinhas vermelhas do seu brinco brilham quando tem uma memória por perto. Quanto mais perto, mais rápido elas piscam."
+  },
+  "avisos": {
+    "memoriaNova": "Memória nova! {achadas} de {total}",
+    "vagalume": "Um vaga-lume quer te mostrar alguma coisa.",
+    "portaoAbriu": "O portão do mirante se abriu!",
+    "portaoFalta": "Flores teimosas seguram o portão. Elas soltam com mais {faltam}.",
+    "todasAchadas": "Você encontrou tudo! O mirante está esperando.",
+    "aindaFaltam": "Ainda tem memória brilhando por aí: você achou {achadas} de {total}.",
+    "estrelaCaiu": "Uma estrela caiu ali pertinho..."
+  },
+  "reacoes": {
+    "casa": ["A casa fica de olho em tudo enquanto você passeia.", "Toc, toc. Ninguém atende: a festa hoje é aqui fora."],
+    "regador": ["O regador está vazio. Ele jura que a culpa é das margaridas."],
+    "poco": ["Você joga uma moedinha imaginária. O poço responde com um ploc imaginário.", "Você diz oi para o poço. O poço, educado, diz oi de volta."],
+    "cafe": ["Hmm, cheirinho de café passado na hora.", "O sininho da porta fez plim só porque você chegou perto."],
+    "banco": ["Banco testado e aprovado pelo gato da vila.", "Sentar dois minutinhos nunca fez mal a ninguém."],
+    "poste": ["O poste piscou para você. Ou é charme, ou é mau contato."],
+    "placa": ["A placa aponta o caminho com muita confiança. Vamos confiar nela."],
+    "tronco": ["O tronco está tirando um cochilo. Faz uns vinte anos."],
+    "cogumelo": ["Um cogumelo de bolinhas. Ele acha que está arrasando. E está."],
+    "pedra": ["É uma pedra. Mas é uma pedra com personalidade.", "Você encara a pedra. A pedra ganha."],
+    "luneta": ["Pela luneta dá para ver a casinha lá embaixo, com a luz acesa."],
+    "gato": ["Prrrrrr. Ligou o motorzinho.", "Ele deixou você fazer carinho. É uma honra raríssima.", "O gato fecha os olhos e finge que não está adorando."],
+    "athena": ["Au! Tradução: pode continuar.", "A Athena abanou o rabo com o corpo inteiro.", "Dois olhos azuis te encarando. Impossível dizer não."]
+  }
+}

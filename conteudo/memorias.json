@@ -1,0 +1,128 @@
+[
+  {
+    "id": "m01",
+    "area": "Jardim",
+    "objeto": "Caixa de correio",
+    "tipo": "carta",
+    "texto": "Fiz um mundo inteiro só pra você passear. Anda sem pressa: tem pedacinho da gente em cada canto. Quando seu brinco brilhar, é porque tem alguma coisa por perto.",
+    "foto": null,
+    "rascunho": true
+  },
+  {
+    "id": "m02",
+    "area": "Jardim",
+    "objeto": "Canteiro",
+    "tipo": "frase",
+    "texto": "Plantei uma flor pra cada vez que pensei em você. Faltou jardim.",
+    "foto": null,
+    "rascunho": true
+  },
+  {
+    "id": "m03",
+    "area": "Jardim",
+    "objeto": "Varal",
+    "tipo": "foto",
+    "texto": "Essa eu pendurei pra ver todo dia.",
+    "foto": "m03.jpg",
+    "rascunho": true
+  },
+  {
+    "id": "m04",
+    "area": "Vila",
+    "objeto": "Mesa do café",
+    "tipo": "frase",
+    "texto": "Mesa pra dois, reservada. Vale pra hoje e pra daqui a cinquenta anos.",
+    "foto": null,
+    "rascunho": true
+  },
+  {
+    "id": "m05",
+    "area": "Vila",
+    "objeto": "Mural da praça",
+    "tipo": "foto",
+    "texto": "Procura-se: o casal mais bonito da vila.",
+    "foto": "m05.jpg",
+    "rascunho": true
+  },
+  {
+    "id": "m06",
+    "area": "Vila",
+    "objeto": "Vitrine",
+    "tipo": "frase",
+    "texto": "Olhei a vitrine inteira. O que eu queria estava no reflexo, do meu lado.",
+    "foto": null,
+    "rascunho": true
+  },
+  {
+    "id": "m07",
+    "area": "Bosque",
+    "objeto": "Árvore entalhada",
+    "tipo": "carta",
+    "texto": "Tem dia que é corrido, tem dia que é difícil. Aí você ri de alguma bobeira e o dia vira outro. Obrigado por fazer isso sem nem perceber.",
+    "foto": null,
+    "rascunho": true
+  },
+  {
+    "id": "m08",
+    "area": "Bosque",
+    "objeto": "Fogueira",
+    "tipo": "foto",
+    "texto": "Lugar quentinho é onde você está.",
+    "foto": "m08.jpg",
+    "rascunho": true
+  },
+  {
+    "id": "m09",
+    "area": "Bosque",
+    "objeto": "Baú escondido",
+    "tipo": "frase",
+    "texto": "Você achou o que estava escondido. Comigo foi igualzinho.",
+    "foto": null,
+    "rascunho": true
+  },
+  {
+    "id": "m10",
+    "area": "Lago",
+    "objeto": "Barquinho",
+    "tipo": "foto",
+    "texto": "Pra onde a gente vai agora?",
+    "foto": "m10.jpg",
+    "rascunho": true
+  },
+  {
+    "id": "m11",
+    "area": "Lago",
+    "objeto": "Garrafa na areia",
+    "tipo": "carta",
+    "texto": "Se essa mensagem chegou até você, então deu certo: eu queria te dizer que escolheria você de novo. Hoje, amanhã e em qualquer mapa.",
+    "foto": null,
+    "rascunho": true
+  },
+  {
+    "id": "m12",
+    "area": "Lago",
+    "objeto": "Ponta do píer",
+    "tipo": "foto",
+    "texto": "Se eu pudesse pausar um momento, seria um desses.",
+    "foto": "m12.jpg",
+    "rascunho": true
+  },
+  {
+    "id": "final",
+    "area": "Mirante",
+    "objeto": "Banco",
+    "tipo": "declaração",
+    "texto": "Você andou esse mundo todo e encontrou um monte de pedacinho nosso. O melhor deles não coube aqui dentro: é a vida que a gente tem do lado de fora da tela. Eu te amo.",
+    "foto": "final.jpg",
+    "rascunho": true
+  },
+  {
+    "id": "secreta",
+    "area": "Mirante",
+    "objeto": "Estrela cadente",
+    "tipo": "carta",
+    "texto": "Achou tudo, né? Eu sabia. Vale um prêmio: vem aqui cobrar um beijo.",
+    "foto": null,
+    "rascunho": true
+  }
+]

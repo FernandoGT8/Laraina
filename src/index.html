@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#221313">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Nosso Mundinho</title>
+<!-- ICONE -->
+<!-- ESTILO -->
+</head>
+<body>
+<canvas id="mundo" class="pixel" aria-label="O mundo do jogo"></canvas>
+
+<div id="hud" hidden>
+  <button id="botao-album" type="button"><span id="icone-album"></span><span id="contador"></span></button>
+  <button id="botao-som" type="button">
+    <svg viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
+      <path fill="currentColor" d="M2 6h3v4H2zM5 5h1v6H5zM6 4h1v8H6zM7 3h1v10H7z"/>
+      <path class="ondas" fill="currentColor" d="M10 6h1v4h-1zM12 4h1v2h-1zM13 6h1v4h-1zM12 10h1v2h-1z"/>
+      <path class="corte" fill="currentColor" d="M10 5h1v1h-1zM11 6h1v1h-1zM12 7h1v2h-1zM11 9h1v1h-1zM10 10h1v1h-1zM13 6h1v1h-1zM14 5h1v1h-1zM13 9h1v1h-1zM14 10h1v1h-1z"/>
+    </svg>
+  </button>
+  <button id="botao-agir" type="button"><span id="icone-agir"></span><span>Ver</span></button>
+</div>
+<div id="direcional" hidden aria-hidden="true"><div></div></div>
+<p id="area" aria-hidden="true"></p>
+<p id="aviso" role="status"></p>
+
+<div id="cortina" hidden></div>
+<section id="final" hidden aria-label="Final"></section>
+
+<section id="titulo" hidden>
+  <canvas id="arte-do-titulo" class="pixel" aria-hidden="true"></canvas>
+  <div class="letreiro">
+    <h1 id="nome-do-jogo">Nosso Mundinho</h1>
+    <p id="dedicatoria"></p>
+  </div>
+  <div class="menu">
+    <button id="jogar" class="botao destaque" type="button" disabled>Preparando o mundo...</button>
+    <button id="recomecar" class="botao" type="button" hidden>Começar de novo</button>
+  </div>
+</section>
+
+<p id="carregando">Carregando...</p>
+<!-- CODIGO -->
+</body>
+</html>

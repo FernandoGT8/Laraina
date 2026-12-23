@@ -1,0 +1,281 @@
+/* A fonte é embutida pelo build (ferramentas/empacotar.mjs). */
+
+:root {
+  --tinta: #221313;
+  --papel: #f3e8d0;
+  --papel-claro: #faf5e7;
+  --papel-escuro: #eecea2;
+  --madeira: #874d27;
+  --vermelho: #95251e;
+  --dourado: #f2b93b;
+  --seguro-topo: env(safe-area-inset-top, 0px);
+  --seguro-base: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--tinta);
+  /* Sem gestos do navegador: o dedo é só do jogo. */
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  position: fixed;
+  inset: 0;
+  color: var(--tinta);
+  font: 400 18px/1.45 'Pixelify Sans', 'Trebuchet MS', sans-serif;
+}
+button { font: inherit; color: inherit; touch-action: manipulation; }
+
+/* Amplia repetindo pixels, sem misturar vizinhos. */
+.pixel { image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated; }
+#mundo { position: absolute; top: 0; left: 0; display: block; }
+
+/* ---------------------------------------------------------------- moldura */
+/* Quatro sombras sem desfoque desenham uma borda com os cantos "comidos",
+   como numa caixa de diálogo de 16 bits. */
+.botao, .papel, .carta, .album, .polaroid, #aviso, #hud button {
+  border: 0;
+  box-shadow: 0 -4px 0 var(--tinta), 0 4px 0 var(--tinta), -4px 0 0 var(--tinta), 4px 0 0 var(--tinta);
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 22px;
+  background: var(--papel-escuro);
+  font-size: 20px;
+  cursor: pointer;
+}
+.botao.destaque { background: var(--dourado); }
+.botao:active { transform: translateY(2px); }
+.botao:disabled { background: var(--papel); cursor: default; }
+:focus-visible { outline: 3px solid var(--papel-claro); outline-offset: 5px; }
+[role='dialog']:focus-visible { outline: none; }
+
+/* -------------------------------------------------------------------- hud */
+#hud button {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--papel);
+  cursor: pointer;
+}
+#botao-album { top: calc(16px + var(--seguro-topo)); left: 16px; gap: 8px; min-height: 48px; padding: 4px 14px 4px 10px; font-size: 24px; }
+#icone-album, #icone-agir { display: grid; }
+#botao-som { top: calc(16px + var(--seguro-topo)); right: 16px; width: 48px; height: 48px; }
+#botao-som .corte, #botao-som.mudo .ondas { display: none; }
+#botao-som.mudo .corte { display: inline; }
+#botao-agir {
+  right: 22px;
+  bottom: calc(26px + var(--seguro-base));
+  width: 92px;
+  height: 92px;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 19px;
+  opacity: 0.55;
+}
+#botao-agir.ativo { opacity: 1; background: var(--dourado); }
+#botao-agir:active { transform: translateY(3px); }
+.em-cena #botao-agir, .em-cena #area { visibility: hidden; }
+
+#direcional {
+  position: absolute;
+  z-index: 4;
+  width: 112px;
+  height: 112px;
+  margin: -56px 0 0 -56px;
+  border: 4px solid rgb(250 245 231 / 0.75);
+  border-radius: 50%;
+  background: rgb(34 19 19 / 0.3);
+  pointer-events: none;
+}
+#direcional div {
+  position: absolute;
+  inset: 28px;
+  border-radius: 50%;
+  background: var(--papel-claro);
+  box-shadow: 0 0 0 4px var(--tinta);
+}
+
+#area {
+  position: absolute;
+  z-index: 3;
+  top: calc(84px + var(--seguro-topo));
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 30px;
+  color: var(--papel-claro);
+  text-shadow: 3px 3px 0 var(--tinta), -2px 0 0 var(--tinta), 0 -2px 0 var(--tinta), 2px 0 0 var(--tinta), 0 2px 0 var(--tinta);
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+#area.visivel { opacity: 1; }
+
+#aviso {
+  position: absolute;
+  z-index: 40;
+  top: calc(136px + var(--seguro-topo));
+  left: 50%;
+  width: max-content;
+  max-width: calc(100vw - 48px);
+  padding: 10px 18px;
+  transform: translate(-50%, -12px);
+  background: var(--papel-claro);
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+  pointer-events: none;
+}
+#aviso.visivel { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+/* ---------------------------------------------------------------- janelas */
+#cortina {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(24px + var(--seguro-topo)) 20px calc(24px + var(--seguro-base));
+  background: rgb(15 14 40 / 0.62);
+  animation: surgir 0.18s;
+}
+#cortina.embaixo { align-items: flex-end; background: none; }
+#cortina.no-alto { align-items: flex-start; padding-top: calc(76px + var(--seguro-topo)); }
+@keyframes surgir { from { opacity: 0; } }
+@keyframes subir { from { transform: translateY(26px); } }
+
+.carta, .polaroid, .album { max-height: 100%; overflow-y: auto; touch-action: pan-y; overscroll-behavior: contain; animation: subir 0.22s ease-out; }
+.texto { white-space: pre-line; overflow-wrap: break-word; }
+.escondido { visibility: hidden; }
+
+.fala { width: min(560px, 100%); animation: subir 0.2s ease-out; }
+.retrato { width: max-content; margin: 0 0 -4px 14px; }
+.papel { padding: 18px 20px 14px; background: var(--papel); }
+.papel .texto { font-size: 20px; min-height: 58px; }
+.dica { margin-top: 8px; font-size: 16px; text-align: right; color: var(--madeira); }
+
+.carta {
+  width: min(440px, 100%);
+  padding: 22px 24px 24px;
+  text-align: center;
+  background: repeating-linear-gradient(var(--papel-claro) 0 30px, #eadfc6 30px 32px);
+}
+.carta .selo { display: flex; justify-content: center; margin-bottom: 12px; }
+.carta h2 { margin-bottom: 8px; font-size: 24px; font-weight: 600; }
+.carta .texto { font-size: 20px; line-height: 32px; text-align: left; }
+.carta .texto + .texto { margin-top: 12px; }
+.assinatura { margin: 12px 0 0; font-size: 22px; text-align: right; color: var(--vermelho); }
+.carta .botao { margin-top: 20px; }
+
+.polaroid { display: flex; flex-direction: column; align-items: center; padding: 14px 14px 20px; background: var(--papel-claro); }
+.polaroid .texto { width: 0; min-width: 100%; margin: 14px 0 16px; font-size: 20px; text-align: center; }
+.moldura { min-width: 120px; display: grid; place-items: center; background: var(--tinta); }
+.foto { display: block; }
+
+.album { width: min(520px, 100%); padding: 20px 16px 22px; text-align: center; background: var(--papel); }
+.album h2 { font-size: 26px; font-weight: 600; }
+.contagem { margin-bottom: 14px; color: var(--madeira); }
+.grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 12px; margin-bottom: 22px; padding: 4px; list-style: none; }
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  min-height: 104px;
+  padding: 8px 4px;
+  border: 0;
+  background: var(--papel-claro);
+  box-shadow: 0 0 0 3px var(--madeira);
+  font-size: 16px;
+  line-height: 1.15;
+  cursor: pointer;
+}
+.item.falta { background: var(--papel-escuro); box-shadow: 0 0 0 3px #b59d82; color: var(--madeira); cursor: default; }
+/* Fechar fica sempre à vista, mesmo quando a grade precisa rolar. */
+.album > .botao { position: sticky; bottom: 4px; }
+.interrogacao { font-size: 34px; line-height: 40px; }
+
+/* ----------------------------------------------------------------- título */
+#titulo { position: absolute; inset: 0; z-index: 50; overflow: hidden; transition: opacity 0.6s; }
+#titulo.saindo { opacity: 0; pointer-events: none; }
+#arte-do-titulo { position: absolute; top: 0; left: 0; }
+.letreiro { position: absolute; top: calc(7% + var(--seguro-topo)); left: 16px; right: 16px; text-align: center; color: var(--papel-claro); }
+.letreiro h1 {
+  font-size: clamp(44px, 14vmin, 84px);
+  font-weight: 700;
+  line-height: 0.98;
+  text-wrap: balance;
+  text-shadow: 0 4px 0 var(--tinta), 4px 0 0 var(--tinta), -4px 0 0 var(--tinta), 0 -4px 0 var(--tinta), 0 9px 0 var(--tinta);
+}
+#dedicatoria { margin-top: 18px; font-size: 20px; text-shadow: 2px 2px 0 var(--tinta), -1px 0 0 var(--tinta), 0 -1px 0 var(--tinta), 1px 0 0 var(--tinta); }
+.menu { position: absolute; left: 20px; right: 20px; bottom: calc(24px + var(--seguro-base)); display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+
+#carregando { position: absolute; inset: 0; z-index: 60; display: grid; place-items: center; padding: 32px; text-align: center; color: var(--papel); }
+
+/* ------------------------------------------------------------------ final */
+#final { position: absolute; inset: 0; z-index: 25; overflow: hidden; background: #0f0e53; opacity: 0; transition: opacity 0.7s; }
+#final.visivel { opacity: 1; }
+#final .ceu { position: absolute; top: 0; left: 0; }
+.cartao {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 13px;
+  padding: calc(16px + var(--seguro-topo)) 20px calc(18px + var(--seguro-base));
+  overflow-y: auto;
+  touch-action: pan-y;
+  color: var(--papel-claro);
+}
+.sem-texto { flex: none; padding: 12px 12px 30px; animation: none; overflow: visible; max-height: none; }
+.cartao .texto, .cartao .recado { width: min(560px, 100%); font-size: 21px; text-align: center; text-shadow: 2px 2px 0 var(--tinta), -1px 0 0 var(--tinta), 0 -1px 0 var(--tinta); }
+.cartao .texto { padding: 10px 14px 12px; background: rgb(15 14 40 / 0.72); }
+.cartao .recado { font-size: 18px; color: var(--dourado); }
+.cartao .assinatura { margin: 0; color: var(--dourado); text-shadow: 2px 2px 0 var(--tinta); transition: opacity 0.8s; }
+.botoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin: 6px 0 4px; color: var(--tinta); transition: opacity 0.6s; }
+.some { opacity: 0; }
+.cadente { position: absolute; top: 4%; left: 88%; animation: cair 1.5s cubic-bezier(0.3, 0, 0.8, 1) forwards; pointer-events: none; }
+@keyframes cair { from { transform: translate(0, 0) rotate(180deg); } to { transform: translate(-80vw, 62vh) rotate(180deg); opacity: 0; } }
+
+/* Tela larga e baixa (celular deitado): a foto e o texto precisam caber. */
+@media (max-height: 460px) {
+  .letreiro { top: 5%; }
+  #area { top: 64px; }
+  #aviso { top: 100px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carta, .polaroid, .album, .fala, #cortina { animation: none; }
+}
+
+/* Celular baixo, ou com as barras do navegador abertas. */
+@media (max-height: 700px) {
+  .album { padding: 14px 14px 16px; }
+  .contagem { margin-bottom: 8px; }
+  .grade { gap: 11px 10px; margin-bottom: 14px; }
+  .item { min-height: 88px; padding: 5px 3px; gap: 3px; }
+}

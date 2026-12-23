@@ -1,0 +1,26 @@
+{
+  "name": "nosso-mundinho",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Jogo de exploração em pixel art, feito de presente.",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@fontsource/pixelify-sans": "^5.3.1",
+    "@fontsource/silkscreen": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6"
+  },
+  "scripts": {
+    "dev": "node ferramentas/servidor.mjs",
+    "celular": "node ferramentas/servidor.mjs --rede",
+    "validar": "node ferramentas/validar.mjs",
+    "build": "node ferramentas/build.mjs",
+    "pendrive": "node ferramentas/pendrive/montar.mjs",
+    "sprites": "node ferramentas/sprites.mjs",
+    "test": "node testes/rodar.mjs"
+  }
+}
