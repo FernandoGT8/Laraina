@@ -10,7 +10,7 @@ O pedido completo está em `PEDIDO.md`. Como mexer no conteúdo está no `LEIAME
 - **Etapa 2:** 15 de 20 gerações usadas (`assets/brutos/REGISTRO.md`), 63 sprites, paleta única de 48 cores.
 - **Etapa 3:** mapa, câmera, colisão, toque, teclado, álbum, bússola do brinco, vaga-lume, gato, Athena, som, salvamento e final.
 - **Etapa 4:** textos, fotos e música vêm de `conteudo/`.
-- **Etapa 5:** `dist/index.html` com 1,1 MB (já com as fotos) e 11 testes em `testes/`, todos passando.
+- **Etapa 5:** `dist/index.html` com 1,1 MB (já com as fotos) e 12 testes em `testes/`, todos passando.
 
 ## Decisões
 
@@ -18,6 +18,8 @@ O pedido completo está em `PEDIDO.md`. Como mexer no conteúdo está no `LEIAME
 - **Óculos pendurados**, como no conceito aprovado. Ele não respondeu a essa pergunta.
 - **Athena:** a cachorra do casal, husky siberiano de capa preta e olhos azuis, pedida por ele. Fica no jardim e começa ao lado da casa. Usa o mesmo código do gato (`src/bichos.js`). A folha dela também não entra no cálculo da paleta, e os cinzas são trocados antes da redução, porque a paleta não tem cinza neutro.
 - **Pendrive:** `npm run pendrive` monta a pasta `pendrive/`. O `.exe` (`ferramentas/pendrive/Abrir.cs`, compilado pelo `csc.exe` do próprio Windows) só abre o `.html` ao lado no Edge em modo aplicativo e maximiza a janela. Foi escolhido em vez do Electron para não passar de 100 MB. Não tem assinatura digital. Testado só no computador do Fernando.
+- **Publicação:** no ar desde 23/12/2026, com o ok do Fernando, em https://fernandogt8.github.io/nosso-mundinho/. O `npm run publicar` envia só o `index.html` para o repositório público `nosso-mundinho`, com um commit só e e-mail `noreply`. O código fica em outro repositório, o `Laraina`, criado por ele e público por decisão dele (23/12/2026): não sugerir mudar de novo.
+- **Aviso sem JavaScript:** pessoas receberam o `.html` e ele não abriu no celular. A causa provável é a prévia de anexos, que não roda JavaScript e parava em "Carregando...". Agora aparece um aviso pedindo o link.
 - **Caixa de texto no alto:** no carinho, se o bicho estiver no pé da tela, a caixa sobe para não cobrir ele.
 - **Duas ilustrações de título:** `titulo` para tela em pé e `titulo-largo` para tela deitada, com ela no centro. A larga não entra no cálculo da paleta. Antes, a de celular era repetida espelhada nos lados e o texto ficava à esquerda; ele achou desalinhado.
 - **Escala com `transform`**, e não com largura em CSS. O navegador arredonda larguras, e isso borrava colunas em telas de densidade 2,625, comuns no Android.
@@ -42,4 +44,4 @@ O pedido completo está em `PEDIDO.md`. Como mexer no conteúdo está no `LEIAME
 
 ## Próximo passo
 
-Esperar a escolha do modo das fotos e o teste no celular. Publicar só depois do ok dele, seguindo a seção 7 do `PEDIDO.md`.
+Esperar a escolha do modo das fotos e o teste no celular. O jogo está publicado: depois de mudar conteúdo, só rodar `npm run publicar` se ele pedir para atualizar o link.

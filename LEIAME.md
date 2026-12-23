@@ -13,6 +13,7 @@ Abra o terminal nesta pasta. Na primeira vez em outro computador, rode `npm inst
 | `npm run validar` | Lista textos em rascunho, fotos faltando e erros de escrita no JSON. |
 | `npm run build` | Gera o `dist/index.html`. |
 | `npm run pendrive` | Monta a pasta `pendrive/`, com o executável para Windows, pronta para copiar. |
+| `npm run publicar` | Põe o jogo no GitHub Pages, com um link para abrir no celular. |
 | `npm test` | Gera o jogo e roda todos os testes. Para rodar um só: `npm test -- fotos`. |
 | `npm run sprites` | Refaz os sprites a partir de `assets/brutos/`. Só precisa se você trocar uma imagem. |
 
@@ -91,6 +92,17 @@ O contador passa sozinho para 13, e a carta secreta passa a exigir as 13. O `val
 - As fotos vão dentro do `.html`: quem pegar o pendrive consegue ver.
 - Mudou um texto ou uma foto? Rode o comando de novo e copie outra vez.
 
+## Publicar na internet
+
+Mandar o `.html` pelo WhatsApp não funciona bem: a prévia de anexos costuma mostrar a página sem rodar o jogo. No celular, use um link.
+
+O jogo está em **https://fernandogt8.github.io/nosso-mundinho/**. Sempre que mudar um texto ou uma foto, rode `npm run publicar`: em cerca de um minuto o link mostra a versão nova. Quem já estava com o jogo aberto precisa recarregar a página.
+
+- **Qualquer pessoa com o link vê as fotos e lê os textos.** O repositório `nosso-mundinho` também aparece no seu perfil do GitHub.
+- Só o arquivo do jogo é enviado. O código e as fotos originais ficam de fora.
+- Cada publicação substitui a anterior, sem guardar a versão antiga no histórico.
+- Para tirar do ar, apague o repositório `nosso-mundinho` no GitHub. Isso não alcança cópias que alguém já tenha feito. Para publicar de novo depois disso, rode `npm run publicar -- --criar`.
+
 ## Trocar a música
 
 Coloque um arquivo em `conteudo/musica.mp3` e rode o build. Ele substitui a música criada pelo jogo e toca em repetição. O jogo inteiro precisa ficar com até 10 MB, então prefira um arquivo pequeno.
@@ -133,6 +145,6 @@ Uma boa ordem de leitura para quem está estudando: `main.js`, `jogo.js`, `tela.
 
 ## Privacidade
 
-Tudo fica neste computador. O `dist/index.html` leva as fotos do casal dentro dele: quem tiver o arquivo, ou o link se você publicar, consegue ver as fotos. A página pede aos buscadores para não aparecer em resultados (`noindex`), mas isso não é senha.
+As fotos só saem deste computador se você enviar o jogo a alguém ou rodar `npm run publicar`. O `dist/index.html` leva as fotos do casal dentro dele: quem tiver o arquivo, ou o link depois de publicado, consegue ver as fotos. A página pede aos buscadores para não aparecer em resultados (`noindex`), mas isso não é senha.
 
-Se usar git, o `.gitignore` já deixa de fora as fotos, as referências, as imagens brutas, o `dist/` e o `pendrive/`.
+No repositório do código, o `.gitignore` já deixa de fora as fotos, as referências, as imagens brutas, o `dist/` e o `pendrive/`.

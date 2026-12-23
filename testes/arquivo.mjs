@@ -17,6 +17,16 @@ await rodar(async (navegador) => {
   conferir(/<meta name="robots" content="noindex/.test(html), 'tem noindex');
   conferir(!/<(script|link|img)[^>]+(src|href)="?https?:/.test(html), 'não aponta para nenhum endereço externo');
   conferir(!html.includes('rascunho') && !html.includes(os.userInfo().username), 'não leva marcas de rascunho nem o usuário do computador');
+  // As prévias de anexo não rodam JavaScript: a pessoa precisa saber o que fazer.
+  await Promise.all(Object.keys(TELAS).map(async (tela) => {
+    const contexto = await navegador.newContext({ ...TELAS[tela], javaScriptEnabled: false });
+    const p = await contexto.newPage();
+    await p.goto(pathToFileURL(arquivo).href);
+    const aviso = await p.locator('#sem-js').boundingBox();
+    const { width, height } = TELAS[tela].viewport;
+    conferir(!!aviso && aviso.width >= width && aviso.height >= height, `${tela}: sem JavaScript, um aviso cobre o "Carregando..."`, JSON.stringify(aviso));
+    await contexto.close();
+  }));
   await Promise.all(Object.keys(TELAS).map(async (tela) => {
     const contexto = await navegador.newContext({ ...TELAS[tela], offline: true });
     const pedidos = [];
